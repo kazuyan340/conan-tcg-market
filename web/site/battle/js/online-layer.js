@@ -226,10 +226,8 @@
     const cpuDecks = [];
     (window.CPU_PRESET_DECKS || []).forEach(d => cpuDecks.push({ label: d.name, deck: d }));
     (typeof loadAiDecks === 'function' ? loadAiDecks() : []).forEach(d => cpuDecks.push({ label: d.name + '(自作)', deck: d }));
-    const dsel = $('cpuDeck'), tsel = $('cpuType'), btn = $('cpuStart');
+    const dsel = $('cpuDeck'), btn = $('cpuStart');
     dsel.innerHTML = cpuDecks.length ? cpuDecks.map((x, i) => '<option value="' + i + '">' + x.label + '</option>').join('') : '<option value="">CPU用のデッキはまだありません</option>';
-    const types = window.CPU_AI_TYPES || {};
-    tsel.innerHTML = Object.keys(types).map(k => '<option value="' + k + '">' + types[k].label + '</option>').join('');
     const dateEl = $('cpuDeckDate');
     const showDate = () => { const p = cpuDecks[Number(dsel.value)]; if (dateEl) dateEl.textContent = p && p.deck.registered ? '登録日: ' + p.deck.registered : ''; };
     dsel.onchange = showDate; showDate();
@@ -242,7 +240,7 @@
       cpuGame = true; role = 'host'; conn = null; mySide = 'self';
       document.body.classList.add('host');
       guestDeck = pick.deck; guestName = 'CPU';
-      window.cpuPlayer.startOnline(pick.deck, tsel.value);
+      window.cpuPlayer.startOnline(pick.deck, null);
       startAsHost('self');
     };
   }

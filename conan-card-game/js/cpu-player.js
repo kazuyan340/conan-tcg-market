@@ -23,8 +23,7 @@
     const row = document.createElement('div');
     row.className = 'setup-row';
     const types = window.CPU_AI_TYPES || {};
-    row.innerHTML = '<label for="cpuModeChk">CPU対戦(仮)</label><label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input type="checkbox" id="cpuModeChk"> 右のデッキをCPUが操作する　AIタイプ:' +
-      ' <select id="cpuTypeSelect">' + Object.keys(types).map(k => '<option value="' + k + '">' + types[k].label + '</option>').join('') + '</select></label>';
+    row.innerHTML = '<label for="cpuModeChk">CPU対戦(仮)</label><label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input type="checkbox" id="cpuModeChk"> 右のデッキをCPUが操作する(AIタイプはデッキごとに決まっています)</label>';
     actions.parentNode.insertBefore(row, actions);
   }
   // CPU対戦のときは、右のデッキの選択肢を「AI用デッキ作成」で作ったデッキにする
