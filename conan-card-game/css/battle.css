@@ -216,6 +216,12 @@
   .clash-card.clash-right.in{ left:59%; transform:translateX(-50%) rotate(4deg) scale(1); opacity:1; }
   .clash-card.clash-left.in.clash-shake{ transition:transform .09s ease-in-out; transform:translateX(-50%) rotate(-9deg) scale(1.04); }
   .clash-card.clash-right.in.clash-shake{ transition:transform .09s ease-in-out; transform:translateX(-50%) rotate(9deg) scale(1.04); }
+  /* スマホ(狭い画面): カードを画面の幅に合わせて小さくし、左右に離して、重ならないようにする */
+  @media (max-width:760px){
+    .clash-card{ width:36vw; margin-top:-25vw; }
+    .clash-card.clash-left.in{ left:26%; }
+    .clash-card.clash-right.in{ left:74%; }
+  }
   .clash-card.clash-left.in.winner,
   .clash-card.clash-right.in.winner{
     left:50%; transform:translateX(-50%) rotate(0deg) scale(1.22);
