@@ -188,7 +188,16 @@
     const has = t => hand.some(x => x.t === t);
     const low = sorted.filter(x => x.t <= 5);
     let keep;
-    if (has(1)) keep = keepBy(low);                                                    // ルール1: ①〜⑤を各1枚
+    if (has(1)) {                                                                      // ルール1: ①〜⑤を各1枚
+      keep = keepBy(low);
+      // fillIn: { 空いた優先度: [代わりに使える優先度...] } 例 { 2: [1] } = ②が無ければ、余った①(2枚目)を②の代わりに残す(ギリOK)
+      const fill = (aiType.mulligan || {}).fillIn || {};
+      Object.keys(fill).forEach(t => {
+        if (has(Number(t))) return;
+        const sub = hand.find(x => !keep.has(x.c.uid) && fill[t].includes(x.t));
+        if (sub) keep.add(sub.c.uid);
+      });
+    }
     else if (has(2) && hand.some(x => x.t >= 3 && x.t <= 5)) { const tiers = [...new Set(low.map(x => x.t))].slice(0, 2); keep = keepBy(low.filter(x => tiers.includes(x.t))); } // ルール2: 優先度の高い2種類
     else if (!hand.some(x => x.t <= 3)) keep = new Set();                              // ルール3: ④以下だけなら全部引き直す
     else keep = new Set(low.length ? [low[0].c.uid] : []);                              // ルール4: 最も優先度の高い1枚
