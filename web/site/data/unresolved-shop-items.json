@@ -1250,20 +1250,6 @@
   },
   {
    "site": "駿河屋",
-   "raw_key": "A05010",
-   "rarity": "C",
-   "price": 160,
-   "hint": "",
-   "product_name": "江戸川コナン",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679316&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU679316",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
    "raw_key": "A03094",
    "rarity": "C",
    "price": 440,
@@ -1299,20 +1285,6 @@
    "product_name": "白馬探/中森青子/怪盗キッド/[BOX封入特典]",
    "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU932237&size=m",
    "product_url": "https://www.suruga-ya.jp/product/detail/GU932237",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "PR-341",
-   "rarity": "PR",
-   "price": 160,
-   "hint": "",
-   "product_name": "工藤新一/灰原哀/小さくなった新一/[BOX封入特典]",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU932238&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU932238",
    "listing_count": 1,
    "prices": [
     160
@@ -1390,20 +1362,6 @@
   },
   {
    "site": "駿河屋",
-   "raw_key": "A02023",
-   "rarity": "R",
-   "price": 170,
-   "hint": "",
-   "product_name": "遠山和葉",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956102&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GN956102",
-   "listing_count": 1,
-   "prices": [
-    170
-   ]
-  },
-  {
-   "site": "駿河屋",
    "raw_key": "A01065",
    "rarity": "R",
    "price": 180,
@@ -1414,6 +1372,20 @@
    "listing_count": 1,
    "prices": [
     180
+   ]
+  },
+  {
+   "site": "駿河屋",
+   "raw_key": "A02023",
+   "rarity": "R",
+   "price": 170,
+   "hint": "",
+   "product_name": "遠山和葉",
+   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956102&size=m",
+   "product_url": "https://www.suruga-ya.jp/product/detail/GN956102",
+   "listing_count": 1,
+   "prices": [
+    170
    ]
   },
   {
