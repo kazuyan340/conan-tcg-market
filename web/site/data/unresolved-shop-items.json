@@ -582,6 +582,86 @@
   },
   {
    "site": "トレカバース",
+   "raw_key": "0167",
+   "rarity": "D",
+   "candidates": [
+    {
+     "id": 267,
+     "card_num": "D06003",
+     "name": "服部平次",
+     "rarity": "D",
+     "pack": "CT-D06 Case-ThemeDeck 01 服部平次VS怪盗キッド",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1718844176798125.jpg"
+    },
+    {
+     "id": 268,
+     "card_num": "D06004",
+     "name": "服部平次",
+     "rarity": "D",
+     "pack": "CT-D06 Case-ThemeDeck 01 服部平次VS怪盗キッド",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1718844176801241.jpg"
+    },
+    {
+     "id": 285,
+     "card_num": "D06021",
+     "name": "服部平次",
+     "rarity": "D",
+     "pack": "CT-D06 Case-ThemeDeck 01 服部平次VS怪盗キッド",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1719469902792192.jpg"
+    },
+    {
+     "id": 287,
+     "card_num": "D06023",
+     "name": "服部平次",
+     "rarity": "D",
+     "pack": "CT-D06 Case-ThemeDeck 01 服部平次VS怪盗キッド",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1719469902801757.jpg"
+    }
+   ],
+   "listings": [
+    {
+     "product_url": "https://www.torecabirth.jp/product/108",
+     "image_url": "https://www.torecabirth.jp/data/birth-netshop/_/70726f647563742f434f4e414e5f53542f434f4e414e5f5354303630342e6a706700323430000074006669745f686569676874.jpg",
+     "price": 80,
+     "product_name": "服部平次",
+     "hint": ""
+    }
+   ]
+  },
+  {
+   "site": "トレカバース",
+   "raw_key": "0256",
+   "rarity": "PR",
+   "candidates": [
+    {
+     "id": 442,
+     "card_num": "PR029",
+     "name": "白鳥任三郎",
+     "rarity": "PR",
+     "pack": "PRカード（プロモーションパックVol.2）",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1721703853387008.jpg"
+    },
+    {
+     "id": 446,
+     "card_num": "PR033",
+     "name": "白鳥任三郎",
+     "rarity": "PR",
+     "pack": "PRカード（プロモーションパックVol.2（キラバージョン））",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1721703853401734.jpg"
+    }
+   ],
+   "listings": [
+    {
+     "product_url": "https://www.torecabirth.jp/product/208",
+     "image_url": "https://www.torecabirth.jp/data/birth-netshop/_/70726f647563742f434f4e414e5f50522f313732313730333835333430313733342e6a706700323430000074006669745f686569676874.jpg",
+     "price": 380,
+     "product_name": "白鳥任三郎",
+     "hint": "pack_tag='プロモーションパックVol.2キラバージョン キラバージョン'"
+    }
+   ]
+  },
+  {
+   "site": "トレカバース",
    "raw_key": "P094",
    "rarity": "PR",
    "candidates": [
@@ -766,7 +846,7 @@
    "hint": "",
    "product_name": "A03036 越水七槻 C [ID:0293]【キラ仕様】",
    "image_url": "https://shop12-makeshop.akamaized.net/images/common/nonimg90.gif",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012925/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012925/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     80
@@ -780,7 +860,7 @@
    "hint": "",
    "product_name": "A04056 アンドレ・キャメル C [ID:0448]【キラ仕様】",
    "image_url": "https://makeshop-multi-images.akamaized.net/fullconan/itemimages/0000000129403_va6euPC.jpg",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012940/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012940/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     80
@@ -794,7 +874,7 @@
    "hint": "",
    "product_name": "A04070 高木渉 SR [ID:0456]",
    "image_url": "https://shop12-makeshop.akamaized.net/images/common/nonimg90.gif",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012942/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012942/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     780
@@ -808,7 +888,7 @@
    "hint": "",
    "product_name": "A05030 遠山銀司郎 R [ID:0534]",
    "image_url": "https://makeshop-multi-images.akamaized.net/fullconan/itemimages/0000000129593_iilBCTS.jpg",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012959/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012959/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     120
@@ -822,7 +902,7 @@
    "hint": "",
    "product_name": "A05069 ジェイムズ・ブラック R [ID:0569]",
    "image_url": "https://shop12-makeshop.akamaized.net/images/common/nonimg90.gif",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012961/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012961/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     120
@@ -836,7 +916,7 @@
    "hint": "",
    "product_name": "A05101 毛利小五郎 C [ID:0599]【キラ仕様】",
    "image_url": "https://makeshop-multi-images.akamaized.net/fullconan/itemimages/0000000129643_0yzw7tB.jpg",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012964/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012964/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     80
@@ -850,7 +930,7 @@
    "hint": "",
    "product_name": "A06041 服部静華 C [ID:0664]【キラ仕様】",
    "image_url": "https://makeshop-multi-images.akamaized.net/fullconan/itemimages/0000000129753_p4D9PL8.jpg",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012975/conan/page34/recommend/",
+   "product_url": "https://www.full-conan.com/shopdetail/000000012975/conan/page33/recommend/",
    "listing_count": 1,
    "prices": [
     80
@@ -1167,62 +1247,6 @@
   {
    "site": "竜のしっぽ",
    "raw_key": "ノーマル仕様",
-   "rarity": "PR289",
-   "price": 590,
-   "hint": "",
-   "product_name": "円谷光彦(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139332e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97772",
-   "listing_count": 1,
-   "prices": [
-    590
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
-   "rarity": "PR290",
-   "price": 380,
-   "hint": "",
-   "product_name": "沖田総司(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139342e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97773",
-   "listing_count": 1,
-   "prices": [
-    380
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
-   "rarity": "PR291",
-   "price": 980,
-   "hint": "",
-   "product_name": "紫紅の爪(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139352e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97774",
-   "listing_count": 1,
-   "prices": [
-    980
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
-   "rarity": "PR292",
-   "price": 390,
-   "hint": "",
-   "product_name": "キャンティ(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139362e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97775",
-   "listing_count": 1,
-   "prices": [
-    390
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
    "rarity": "PR293",
    "price": 400,
    "hint": "",
@@ -1302,20 +1326,6 @@
    "listing_count": 1,
    "prices": [
     160
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A03094",
-   "rarity": "C",
-   "price": 440,
-   "hint": "",
-   "product_name": "萩原千速",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU427091&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU427091",
-   "listing_count": 1,
-   "prices": [
-    440
    ]
   },
   {
@@ -1432,20 +1442,6 @@
   },
   {
    "site": "駿河屋",
-   "raw_key": "A02023",
-   "rarity": "R",
-   "price": 170,
-   "hint": "",
-   "product_name": "遠山和葉",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956102&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GN956102",
-   "listing_count": 1,
-   "prices": [
-    170
-   ]
-  },
-  {
-   "site": "駿河屋",
    "raw_key": "A01065",
    "rarity": "R",
    "price": 180,
@@ -1456,6 +1452,20 @@
    "listing_count": 1,
    "prices": [
     180
+   ]
+  },
+  {
+   "site": "駿河屋",
+   "raw_key": "A02023",
+   "rarity": "R",
+   "price": 170,
+   "hint": "",
+   "product_name": "遠山和葉",
+   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956102&size=m",
+   "product_url": "https://www.suruga-ya.jp/product/detail/GN956102",
+   "listing_count": 1,
+   "prices": [
+    170
    ]
   },
   {
