@@ -29,11 +29,6 @@ window.CPU_AI_TYPES = {
     mulligan: { priorities: [], levelTiers: [[2], [4], [6], [8], [7]] },
     attackUnwinnable: false, reasonFirst: false,
   },
-  hattori: {   // コントロール(緑服部平次デッキ用): 理想の初手は Lv2,4,5,7,8 のキャラ1枚ずつ。Lv4が無ければ2枚目のLv2でもギリOK
-    label: 'コントロール(服部平次)',
-    mulligan: { priorities: [], levelTiers: [[2], [4], [5], [7], [8]], fillIn: { 2: [1] } },
-    attackUnwinnable: false, reasonFirst: false,
-  },
   aggro: {     // アグロ: 軽いキャラを早く並べて殴る(仮の値。デッキに合わせて直す)
     label: 'アグロ',
     mulligan: { priorities: [], levelTiers: [[2], [3], [4], [5], [6]] },
