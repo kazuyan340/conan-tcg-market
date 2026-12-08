@@ -971,20 +971,6 @@
   },
   {
    "site": "フルアヘッド",
-   "raw_key": "A06041",
-   "rarity": null,
-   "price": 80,
-   "hint": "",
-   "product_name": "A06041 服部静華 C [ID:0664]【キラ仕様】",
-   "image_url": "https://makeshop-multi-images.akamaized.net/fullconan/itemimages/0000000129753_p4D9PL8.jpg",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012975/conan/page34/recommend/",
-   "listing_count": 1,
-   "prices": [
-    80
-   ]
-  },
-  {
-   "site": "フルアヘッド",
    "raw_key": "A06067",
    "rarity": null,
    "price": 980,
@@ -1294,48 +1280,6 @@
   {
    "site": "竜のしっぽ",
    "raw_key": "ノーマル仕様",
-   "rarity": "PR289",
-   "price": 590,
-   "hint": "",
-   "product_name": "円谷光彦(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139332e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97772",
-   "listing_count": 1,
-   "prices": [
-    590
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
-   "rarity": "PR291",
-   "price": 980,
-   "hint": "",
-   "product_name": "紫紅の爪(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139352e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97774",
-   "listing_count": 1,
-   "prices": [
-    980
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
-   "rarity": "PR292",
-   "price": 390,
-   "hint": "",
-   "product_name": "キャンティ(PR)",
-   "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139362e6a706700323430000074006669745f686569676874.jpg",
-   "product_url": "https://www.ryuunoshippo.com/product/97775",
-   "listing_count": 1,
-   "prices": [
-    390
-   ]
-  },
-  {
-   "site": "竜のしっぽ",
-   "raw_key": "ノーマル仕様",
    "rarity": "PR293",
    "price": 400,
    "hint": "",
@@ -1475,20 +1419,6 @@
   },
   {
    "site": "駿河屋",
-   "raw_key": "A05092",
-   "rarity": "R",
-   "price": 160,
-   "hint": "",
-   "product_name": "諸伏景光",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679314&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU679314",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
    "raw_key": "A05069",
    "rarity": "R",
    "price": 160,
@@ -1513,34 +1443,6 @@
    "listing_count": 1,
    "prices": [
     340
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A05067",
-   "rarity": "SR",
-   "price": 160,
-   "hint": "",
-   "product_name": "メアリー",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679307&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU679307",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A01081",
-   "rarity": "SR",
-   "price": 330,
-   "hint": "",
-   "product_name": "安室透",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956096&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GN956096",
-   "listing_count": 1,
-   "prices": [
-    330
    ]
   }
  ]
