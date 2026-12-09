@@ -1391,20 +1391,6 @@
   },
   {
    "site": "駿河屋",
-   "raw_key": "A05030",
-   "rarity": "R",
-   "price": 160,
-   "hint": "",
-   "product_name": "遠山銀司郎",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679312&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU679312",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
    "raw_key": "A03006",
    "rarity": "R",
    "price": 280,
@@ -1415,6 +1401,20 @@
    "listing_count": 1,
    "prices": [
     280
+   ]
+  },
+  {
+   "site": "駿河屋",
+   "raw_key": "A05030",
+   "rarity": "R",
+   "price": 160,
+   "hint": "",
+   "product_name": "遠山銀司郎",
+   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679312&size=m",
+   "product_url": "https://www.suruga-ya.jp/product/detail/GU679312",
+   "listing_count": 1,
+   "prices": [
+    160
    ]
   },
   {
