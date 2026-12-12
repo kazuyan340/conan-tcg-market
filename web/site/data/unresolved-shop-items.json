@@ -774,6 +774,142 @@
    ]
   },
   {
+   "site": "トレカバース",
+   "raw_key": "P001",
+   "rarity": "PR",
+   "candidates": [
+    {
+     "id": 241,
+     "card_num": "PR001",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "PRカード（週刊少年サンデー 2024年9号）",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1714013177219458.jpg"
+    },
+    {
+     "id": 242,
+     "card_num": "PR002",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "PRカード",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1714013177224386.jpg"
+    },
+    {
+     "id": 247,
+     "card_num": "PR007",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "PRカード（セブン‐イレブンキャンペーン）",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1714013177238498.jpg"
+    },
+    {
+     "id": 262,
+     "card_num": "PR022",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "PRカード（月刊コロコロコミック 2024年6月号付録）",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1714013186086470.jpg"
+    },
+    {
+     "id": 1436,
+     "card_num": "PR119",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "【CT-P05】BOX特典プロモーションパック",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1747874027754868.jpg"
+    },
+    {
+     "id": 1459,
+     "card_num": "PR069",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1753702551165355.jpg"
+    },
+    {
+     "id": 1460,
+     "card_num": "PR070",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1753702551173026.jpg"
+    },
+    {
+     "id": 1461,
+     "card_num": "PR071",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1753702551181773.jpg"
+    },
+    {
+     "id": 1462,
+     "card_num": "PR072",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1753702551188457.jpg"
+    },
+    {
+     "id": 1464,
+     "card_num": "PR074",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1753702551201127.jpg"
+    },
+    {
+     "id": 1997,
+     "card_num": "PR214",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ2026",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1769159335977415.jpg"
+    },
+    {
+     "id": 1998,
+     "card_num": "PR215",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ2026",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1769159335983073.jpg"
+    },
+    {
+     "id": 1999,
+     "card_num": "PR216",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ2026",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1769159335989323.jpg"
+    },
+    {
+     "id": 2000,
+     "card_num": "PR217",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "探偵マスターズ2026",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1769159335995115.jpg"
+    },
+    {
+     "id": 2008,
+     "card_num": "PR225",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "サプライズパートナーパック",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1769159336043509.jpg"
+    }
+   ],
+   "listings": [
+    {
+     "product_url": "https://www.torecabirth.jp/product/55",
+     "image_url": "https://www.torecabirth.jp/data/birth-netshop/_/70726f647563742f434f4e414e5f50522f313731343031333137373231393435382e6a706700323430000074006669745f686569676874.jpg",
+     "price": 1280,
+     "product_name": "江戸川コナン",
+     "hint": "pack_tag='少年サンデー付録'"
+    }
+   ]
+  },
+  {
    "site": "メルカード",
    "raw_key": "1258",
    "rarity": "SEC",
@@ -1009,20 +1145,6 @@
    "listing_count": 1,
    "prices": [
     1080
-   ]
-  },
-  {
-   "site": "フルアヘッド",
-   "raw_key": "A06007P",
-   "rarity": null,
-   "price": 3480,
-   "hint": "",
-   "product_name": "【パラレル】A06007P 灰原哀 RP [ID:0632]",
-   "image_url": "https://makeshop-multi-images.akamaized.net/fullconan/itemimages/0000000129833_pAnLG6O.jpg",
-   "product_url": "https://www.full-conan.com/shopdetail/000000012983/conan/page34/recommend/",
-   "listing_count": 1,
-   "prices": [
-    3480
    ]
   },
   {
@@ -1363,6 +1485,20 @@
   },
   {
    "site": "駿河屋",
+   "raw_key": "A01010",
+   "rarity": "R",
+   "price": 200,
+   "hint": "",
+   "product_name": "毛利小五郎",
+   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956098&size=m",
+   "product_url": "https://www.suruga-ya.jp/product/detail/GN956098",
+   "listing_count": 1,
+   "prices": [
+    200
+   ]
+  },
+  {
+   "site": "駿河屋",
    "raw_key": "A05030",
    "rarity": "R",
    "price": 160,
@@ -1391,30 +1527,30 @@
   },
   {
    "site": "駿河屋",
-   "raw_key": "A03113",
+   "raw_key": "A02023",
    "rarity": "R",
-   "price": 160,
+   "price": 170,
    "hint": "",
-   "product_name": "シェリー",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU427094&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU427094",
+   "product_name": "遠山和葉",
+   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956102&size=m",
+   "product_url": "https://www.suruga-ya.jp/product/detail/GN956102",
    "listing_count": 1,
    "prices": [
-    160
+    170
    ]
   },
   {
    "site": "駿河屋",
-   "raw_key": "A04032",
+   "raw_key": "A01065",
    "rarity": "R",
-   "price": 160,
+   "price": 180,
    "hint": "",
-   "product_name": "白馬探",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU427103&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU427103",
+   "product_name": "沖矢昴",
+   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956099&size=m",
+   "product_url": "https://www.suruga-ya.jp/product/detail/GN956099",
    "listing_count": 1,
    "prices": [
-    160
+    180
    ]
   },
   {
