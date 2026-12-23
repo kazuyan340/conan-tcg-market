@@ -897,6 +897,14 @@
      "rarity": "PR",
      "pack": "サプライズパートナーパック",
      "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1769159336043509.jpg"
+    },
+    {
+     "id": 3050,
+     "card_num": "PR359",
+     "name": "江戸川コナン",
+     "rarity": "PR",
+     "pack": "名探偵コナンおせち2027",
+     "image_url": "https://www.takaratomy.co.jp/products/conan-cardgame/storage/card/1a29c283dba81.jpg"
     }
    ],
    "listings": [
@@ -1487,14 +1495,14 @@
    "site": "竜のしっぽ",
    "raw_key": "ノーマル仕様",
    "rarity": "PR293",
-   "price": 400,
+   "price": 590,
    "hint": "",
    "product_name": "キャンティ(PR)",
    "image_url": "https://www.ryuunoshippo.com/data/win-w/_/70726f647563742f44452f6f74686572732f3234303236353139372e6a706700323430000074006669745f686569676874.jpg",
    "product_url": "https://www.ryuunoshippo.com/product/97776",
    "listing_count": 1,
    "prices": [
-    400
+    590
    ]
   },
   {
@@ -1579,76 +1587,6 @@
    "listing_count": 1,
    "prices": [
     160
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A01010",
-   "rarity": "R",
-   "price": 200,
-   "hint": "",
-   "product_name": "毛利小五郎",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956098&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GN956098",
-   "listing_count": 1,
-   "prices": [
-    200
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A05030",
-   "rarity": "R",
-   "price": 160,
-   "hint": "",
-   "product_name": "遠山銀司郎",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679312&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU679312",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A05069",
-   "rarity": "R",
-   "price": 160,
-   "hint": "",
-   "product_name": "ジェイムズ・ブラック",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GU679313&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GU679313",
-   "listing_count": 1,
-   "prices": [
-    160
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A02023",
-   "rarity": "R",
-   "price": 170,
-   "hint": "",
-   "product_name": "遠山和葉",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956102&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GN956102",
-   "listing_count": 1,
-   "prices": [
-    170
-   ]
-  },
-  {
-   "site": "駿河屋",
-   "raw_key": "A01065",
-   "rarity": "R",
-   "price": 180,
-   "hint": "",
-   "product_name": "沖矢昴",
-   "image_url": "https://www.suruga-ya.jp/database/photo.php?shinaban=GN956099&size=m",
-   "product_url": "https://www.suruga-ya.jp/product/detail/GN956099",
-   "listing_count": 1,
-   "prices": [
-    180
    ]
   },
   {
