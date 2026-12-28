@@ -1338,8 +1338,8 @@
   "site": "トレカバース",
   "raw_key": "0169",
   "rarity": "D",
-  "card_id": 288,
-  "card_num": "D06024",
+  "card_id": 286,
+  "card_num": "D06022",
   "name": "怪盗キッド"
  },
  {
@@ -1512,5 +1512,23 @@
   "card_id": 3011,
   "card_num": "B11095Sec1",
   "name": "江戸川コナン＆怪盗キッド"
+ },
+ {
+  "product_url": "https://www.torecabirth.jp/product/108",
+  "site": "トレカバース",
+  "raw_key": "0167",
+  "rarity": "D",
+  "card_id": 268,
+  "card_num": "D06004",
+  "name": "服部平次"
+ },
+ {
+  "product_url": "https://www.torecabirth.jp/product/146",
+  "site": "トレカバース",
+  "raw_key": "0169",
+  "rarity": "D",
+  "card_id": 288,
+  "card_num": "D06024",
+  "name": "怪盗キッド"
  }
 ]
