@@ -634,6 +634,36 @@ body {
   font-weight: bold;
 }
 
+.unresolved-same-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 0.75rem;
+}
+
+.unresolved-same-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.unresolved-same-btn.selected {
+  border-color: var(--accent);
+  background: rgba(47, 111, 237, 0.12);
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.unresolved-group.is-same-card .unresolved-picker {
+  display: none;
+}
+
 .sort-row {
   display: flex;
   align-items: center;

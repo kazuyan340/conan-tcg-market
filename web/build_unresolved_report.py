@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db
-from unresolved_report import UNRESOLVED_DIR
+from unresolved_report import UNRESOLVED_DIR, load_same_card_decisions
 
 OUT_PATH = Path(__file__).parent / "site" / "data" / "unresolved-shop-items.json"
 
@@ -62,7 +62,7 @@ def dedupe_missing(rows: list[dict]) -> list[dict]:
     return list(grouped.values())
 
 
-def group_ambiguous(rows: list[dict]) -> list[dict]:
+def group_ambiguous(rows: list[dict], same_card_decisions: dict[frozenset[int], bool]) -> list[dict]:
     """候補があるもの(ambiguous)は、ユーザーが商品ページの画像を見て出品ごとに
     候補を選べる必要があるため、1出品=1レコードのまま(site, raw_key, rarity)で
     見出しだけまとめる(候補リストはraw_key+rarityが同じなら全出品で共通)。
@@ -81,6 +81,8 @@ def group_ambiguous(rows: list[dict]) -> list[dict]:
             grouped[key] = {
                 "site": r["site"], "raw_key": r["raw_key"], "rarity": r["rarity"],
                 "candidates": r["candidates"], "listings": [listing],
+                # 登録済みの「同じカード/別のカード」の判断。未登録ならNone
+                "same_card": same_card_decisions.get(frozenset(c["id"] for c in r["candidates"])),
             }
         else:
             grouped[key]["listings"].append(listing)
@@ -111,7 +113,7 @@ def build_report(conn) -> dict:
             else:
                 missing.append(row)
 
-    return {"ambiguous": group_ambiguous(ambiguous), "missing": dedupe_missing(missing)}
+    return {"ambiguous": group_ambiguous(ambiguous, load_same_card_decisions()), "missing": dedupe_missing(missing)}
 
 
 def main():

@@ -140,12 +140,72 @@ function renderAmbiguousGroup(item) {
   heading.className = "unresolved-candidates";
   heading.textContent = `${item.raw_key}${item.rarity ? ` ${item.rarity}` : ""} 区別できていない候補: ${item.candidates.map((c) => `${c.card_num}(${c.name})${c.pack ? `[${c.pack}]` : ""}`).join(" / ")}`;
   wrap.appendChild(heading);
+  if (item.candidates.length > 1) wrap.appendChild(renderSameCardChoice(item, wrap));
 
   item.listings.forEach((listing, index) => {
     wrap.appendChild(renderAmbiguousListingRow(item, listing, index));
   });
 
   return wrap;
+}
+
+// 候補が「実物は同じ1枚」(見る角度で絵柄が変わるカード等)か「別のカード」かの選択。
+// 出品ごとではなく候補の組ごとの判断なので、同じ組を候補に持つ全サイトで共有する。
+// 「同じカード」なら出品の価格を候補全件に付けるため、1枚を選ぶピッカーは隠す。
+function sameCardKeyFor(item) {
+  return `same|${item.candidates.map((c) => c.id).sort((a, b) => a - b).join(",")}`;
+}
+
+function sameCardDecision(item) {
+  const saved = loadManualResolutions()[sameCardKeyFor(item)];
+  return saved ? saved.same : item.same_card ?? null;
+}
+
+function renderSameCardChoice(item, wrap) {
+  const key = sameCardKeyFor(item);
+  const bar = document.createElement("div");
+  bar.className = "unresolved-same-choice";
+  const label = document.createElement("span");
+  label.textContent = "この候補は:";
+  bar.appendChild(label);
+
+  const buttons = [[true, "同じカード(全部に同じ価格を付ける)"], [false, "別のカード"]].map(([same, text]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "unresolved-same-btn";
+    btn.textContent = text;
+    btn.addEventListener("click", () => {
+      const current = loadManualResolutions();
+      if (current[key] && current[key].same === same) {
+        delete current[key]; // もう一度押したら選択を取り消す
+      } else {
+        const sorted = [...item.candidates].sort((a, b) => a.id - b.id);
+        current[key] = {
+          type: "same_card", same,
+          card_ids: sorted.map((c) => c.id),
+          card_nums: sorted.map((c) => c.card_num),
+          names: sorted.map((c) => c.name),
+        };
+      }
+      saveManualResolutions(current);
+      document.dispatchEvent(new CustomEvent("same-card-change"));
+      updateManualResolutionCount();
+    });
+    bar.appendChild(btn);
+    return [same, btn];
+  });
+
+  const refresh = () => {
+    const decision = sameCardDecision(item);
+    for (const [same, btn] of buttons) {
+      btn.classList.toggle("selected", decision === same);
+      btn.setAttribute("aria-pressed", String(decision === same));
+    }
+    wrap.classList.toggle("is-same-card", decision === true);
+  };
+  document.addEventListener("same-card-change", refresh);
+  refresh();
+  return bar;
 }
 
 function renderAmbiguousListingRow(item, listing, index) {

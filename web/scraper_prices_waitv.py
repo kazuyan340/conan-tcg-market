@@ -50,7 +50,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db
-from unresolved_report import write_unresolved, load_manual_resolutions
+from unresolved_report import write_unresolved, load_manual_resolutions, load_same_card_decisions, expand_same_card
 
 BASE_URL = "https://www.cardshop-waitv.net/product-list/110"
 PAGE_SIZE = 120
@@ -359,6 +359,7 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
     all_prices: dict[int, list[int]] = defaultdict(list)
     unresolved_entries: list[dict] = []
     manual_resolutions = load_manual_resolutions()
+    same_card_decisions = load_same_card_decisions()
     first_request = True
 
     try:
@@ -383,7 +384,8 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
                 card_pk = manual_resolutions.get(product_url) if product_url else None
                 if card_pk is None:
                     card_pk = resolve_candidate(model_number, rarity, pack, variant, annotation, lookup_with_pack, lookup_by_promo_pack, lookup, card_num_by_id, pack_text_by_id)
-                if card_pk is None:
+                card_pks = expand_same_card(card_pk, lookup.get((normalize_id(model_number), rarity), []), same_card_decisions)
+                if not card_pks:
                     hint_parts = [f"pack={pack!r}"] if pack else []
                     if variant:
                         hint_parts.append(f"variant={variant}")
@@ -395,7 +397,8 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
                         "image_url": image_url, "product_url": product_url,
                     })
                     continue
-                all_prices[card_pk].append(price)
+                for pk in card_pks:
+                    all_prices[pk].append(price)
 
             if progress_callback:
                 progress_callback(page, len(all_prices))

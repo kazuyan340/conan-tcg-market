@@ -50,7 +50,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db
-from unresolved_report import write_unresolved, load_manual_resolutions
+from unresolved_report import write_unresolved, load_manual_resolutions, load_same_card_decisions, expand_same_card
 
 BASE_URL = "https://www.mercardconan.jp/product-list"
 # カテゴリ番号: 1=パートナー, 2=キャラ, 3=イベント, 4=事件 (5=サプライ, 6=セット販売, 7=デッキ販売は除外)
@@ -415,6 +415,7 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
     all_prices: dict[int, list[int]] = defaultdict(list)
     unresolved_entries: list[dict] = []
     manual_resolutions = load_manual_resolutions()
+    same_card_decisions = load_same_card_decisions()
     first_request = True
 
     try:
@@ -443,8 +444,9 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
                             model_number, rarity, pack, annotation, variant, pack_tag,
                             lookup_with_pack, lookup, pack_text_by_id, card_num_by_id,
                         )
-                    if card_pk is None or price is None:
-                        if card_pk is None and price is not None:
+                    card_pks = expand_same_card(card_pk, lookup.get((normalize_id(model_number), rarity), []), same_card_decisions)
+                    if not card_pks or price is None:
+                        if not card_pks and price is not None:
                             hint_parts = []
                             if pack:
                                 hint_parts.append(f"pack={pack!r}")
@@ -458,7 +460,8 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
                                 "image_url": image_url, "product_url": product_url,
                             })
                         continue
-                    all_prices[card_pk].append(price)
+                    for pk in card_pks:
+                        all_prices[pk].append(price)
 
                 if progress_callback:
                     progress_callback(category, page, len(all_prices))
