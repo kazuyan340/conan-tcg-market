@@ -42,40 +42,26 @@ jobs:
       # 不具合が発生し、それ以降の価格履歴が毎回上書きで消え続けていたことが判明した
       # (原因はGitHub Actions側の挙動と見られ、こちらでは制御できない)。
       # 曖昧な前方一致検索が原因の可能性が高いため、名前が変わらない固定のGitHub
-      # Releaseアセット(db-store)への確実な上書き保存に切り替えた。初回(移行直後)は
-      # まだアセットが無いので、その場合だけ旧cacheから一度きり復元して橋渡しする。
+      # Releaseアセット(db-store)への確実な上書き保存に切り替えた。
       - name: Restore price/card database (accumulates across daily runs)
-        id: release_restore
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $gh = "C:\Program Files\GitHub CLI\gh.exe"
           if (-not (Test-Path $gh)) { $gh = "gh" }
-          & $gh release download db-store --repo ${{ github.repository }} --pattern conan_tcg.db --dir data --clobber
-          if ($LASTEXITCODE -eq 0) {
-            echo "found=true" >> $env:GITHUB_OUTPUT
-          } else {
-            echo "found=false" >> $env:GITHUB_OUTPUT
-            # Note (kept in ASCII on purpose): Windows PowerShell 5.1 misreads
-            # non-ASCII text in this inline script as the system codepage,
-            # which previously corrupted a quoted string and broke parsing.
-            Write-Host "db-store release asset not found yet (expected on first run after migration). Falling back to the old cache once."
+          # Never continue without the accumulated database. A timed-out download
+          # was once mistaken for "no database yet", and the whole price history was
+          # overwritten by an empty one (2026-12-28). Retry, then fail the job.
+          # (Keep this script in ASCII: PowerShell 5.1 misreads other text here.)
+          for ($i = 1; $i -le 5; $i++) {
+            & $gh release download db-store --repo ${{ github.repository }} --pattern conan_tcg.db --dir data --clobber
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            Write-Host "Database download failed (attempt $i of 5)."
+            if ($i -lt 5) { Start-Sleep -Seconds 60 }
           }
-          # PowerShell keeps $LASTEXITCODE from the `gh` call above even after
-          # it's handled here, and GitHub Actions fails the step based on that
-          # value - reset it explicitly so a "not found yet" outcome isn't
-          # treated as a step failure.
-          exit 0
+          Write-Host "Could not download the database. Stopping so the saved one is not overwritten."
+          exit 1
         shell: powershell
-
-      - name: (Migration bridge) restore from old cache if the release asset was missing
-        if: steps.release_restore.outputs.found != 'true'
-        uses: actions/cache/restore@v4
-        with:
-          path: data/conan_tcg.db
-          key: conan-tcg-db-${{ github.run_id }}
-          restore-keys: |
-            conan-tcg-db-
 
       - name: Sync card list (diff update)
         run: '& "${{ env.PYTHON }}" scraper_cards.py'
@@ -126,6 +112,18 @@ jobs:
         with:
           name: conan-tcg-db
           path: .
+
+      # 引き継いだDBが、保存済みのDBより大幅に小さければ、履歴が失われているとみなして
+      # ここで止める(このあと保存済みのDBと公開データを上書きしてしまうため)。
+      - name: Refuse to continue if the price history has shrunk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          saved=$(gh release view db-store --repo ${{ github.repository }} --json assets --jq '.assets[] | select(.name=="conan_tcg.db") | .size')
+          current=$(stat -c %s data/conan_tcg.db)
+          echo "saved=$saved current=$current"
+          test -n "$saved"
+          test "$current" -ge $((saved * 9 / 10))
 
       - name: Fetch high-rarity prices from Card Labo
         run: python web/scraper_prices_cardlabo.py
