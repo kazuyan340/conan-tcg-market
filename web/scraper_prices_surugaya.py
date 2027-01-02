@@ -58,6 +58,9 @@ EXCLUDED_RARITIES = []
 
 REQUEST_TIMEOUT = 15
 REQUEST_DELAY_SEC = 30  # 駿河屋のCrawl-delay:30を厳守
+# 回線の一時的な途切れで、そのレアリティの残りページを丸ごと飛ばさないための再試行回数。
+# 再試行の前もCrawl-delayと同じ間隔を空ける。403等の応答が返った場合は再試行しない。
+MAX_RETRIES = 3
 MAX_PAGES_PER_RARITY = 60  # 安全のための上限(実際の最終ページはparse_last_pageで判定)
 
 NAME_PATTERN = re.compile(r"^([^\[]+)\[([^\]]+)\](?:[:：](.*))?$")
@@ -71,6 +74,19 @@ CATEGORY_PREFIX = "名探偵コナンカードゲーム"
 logger = logging.getLogger(__name__)
 
 
+def _get_with_retry(session: requests.Session, url: str, **kwargs) -> requests.Response:
+    """接続失敗・タイムアウトのときだけ、間隔を空けて再試行するGET。"""
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            return session.get(url, timeout=REQUEST_TIMEOUT, **kwargs)
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            if attempt == MAX_RETRIES:
+                raise
+            logger.warning("駿河屋への接続に失敗 (%d回目)。%d秒後に再試行: %s",
+                           attempt + 1, REQUEST_DELAY_SEC, exc)
+            time.sleep(REQUEST_DELAY_SEC)
+
+
 def make_session() -> requests.Session:
     """トップページに先にアクセスしてCookieを取得したセッションを返す。
 
@@ -80,7 +96,7 @@ def make_session() -> requests.Session:
     """
     session = requests.Session()
     session.headers.update(HEADERS)
-    resp = session.get(TOP_URL, timeout=REQUEST_TIMEOUT)
+    resp = _get_with_retry(session, TOP_URL)
     resp.raise_for_status()
     return session
 
@@ -88,9 +104,8 @@ def make_session() -> requests.Session:
 def fetch_search_page(session: requests.Session, rarity: str, page: int) -> str:
     query = f"名探偵コナンTCG {rarity}"
     params = {"category": "", "search_word": query, "page": page}
-    resp = session.get(
-        SEARCH_URL, params=params, timeout=REQUEST_TIMEOUT,
-        headers={"Referer": TOP_URL},
+    resp = _get_with_retry(
+        session, SEARCH_URL, params=params, headers={"Referer": TOP_URL},
     )
     resp.raise_for_status()
     return resp.text

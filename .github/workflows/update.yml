@@ -18,7 +18,8 @@ jobs:
   # 元通りGitHub Actions側で実行する(fetch_others_and_publishジョブ)。
   fetch_surugaya:
     runs-on: [self-hosted, self-hosted-conan]
-    timeout-minutes: 60
+    # 通常は30分ほど。回線が途切れて再試行が重なる日に備えて余裕を持たせる。
+    timeout-minutes: 90
     env:
       # セルフホストランナー(このPC)のPython 3.12への絶対パス。ランナーサービスは
       # NETWORK SERVICEアカウントで動作しており、PCのPATH変更がサービスに反映されるのは
