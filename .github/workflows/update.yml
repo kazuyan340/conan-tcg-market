@@ -19,7 +19,7 @@ jobs:
   fetch_surugaya:
     runs-on: [self-hosted, self-hosted-conan]
     # 通常は30分ほど。回線が途切れて再試行が重なる日に備えて余裕を持たせる。
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       # セルフホストランナー(このPC)のPython 3.12への絶対パス。ランナーサービスは
       # NETWORK SERVICEアカウントで動作しており、PCのPATH変更がサービスに反映されるのは

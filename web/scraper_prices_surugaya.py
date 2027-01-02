@@ -29,7 +29,7 @@ import logging
 import re
 import sys
 import time
-from collections import defaultdict
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -61,6 +61,9 @@ REQUEST_DELAY_SEC = 30  # 駿河屋のCrawl-delay:30を厳守
 # 回線の一時的な途切れで、そのレアリティの残りページを丸ごと飛ばさないための再試行回数。
 # 再試行の前もCrawl-delayと同じ間隔を空ける。403等の応答が返った場合は再試行しない。
 MAX_RETRIES = 3
+# 駿河屋の取得全体にかける時間の上限。通常は約28分で終わる。取得漏れがある限り
+# この時間まで取り直す(update.ymlのジョブ制限時間より短くしておくこと)。
+MAX_TOTAL_SEC = 80 * 60
 MAX_PAGES_PER_RARITY = 60  # 安全のための上限(実際の最終ページはparse_last_pageで判定)
 
 NAME_PATTERN = re.compile(r"^([^\[]+)\[([^\]]+)\](?:[:：](.*))?$")
@@ -198,6 +201,7 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
 
     all_prices: dict[str, list[int]] = defaultdict(list)
     unresolved_entries: list[dict] = []
+    refused: list[str] = []
     first_request = True
 
     try:
@@ -208,25 +212,37 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
             session = requests.Session()
             session.headers.update(HEADERS)
 
-        for rarity in target_rarities:
-            page = 1
-            last_page = 1
-            while page <= min(last_page, MAX_PAGES_PER_RARITY):
-                if not first_request:
-                    time.sleep(delay)
-                first_request = False
+        # 取得できなかったページは覚えておき、ひと通り終わったあとで、全部取れるか
+        # 制限時間になるまで何周でも取り直す(回線が途切れがちでも取得漏れを残さないため)。
+        deadline = time.monotonic() + MAX_TOTAL_SEC
+        queue = deque((rarity, 1) for rarity in target_rarities)
+        failed: list[tuple[str, int]] = []
+        retry_round = 0
 
-                try:
-                    html = fetch_search_page(session, rarity, page)
-                except requests.RequestException as exc:
-                    logger.warning("駿河屋の取得に失敗 (rarity=%s page=%d): %s", rarity, page, exc)
-                    break
+        while queue and time.monotonic() < deadline:
+            rarity, page = queue.popleft()
+            if not first_request:
+                time.sleep(delay)
+            first_request = False
 
+            try:
+                html = fetch_search_page(session, rarity, page)
+            except requests.RequestException as exc:
+                logger.warning("駿河屋の取得に失敗 (rarity=%s page=%d): %s", rarity, page, exc)
+                status = exc.response.status_code if exc.response is not None else None
+                if status is not None and status < 500:
+                    # アクセス拒否(403)等は繰り返しても負担をかけるだけなので、このレアリティは諦める
+                    queue = deque(item for item in queue if item[0] != rarity)
+                    failed = [item for item in failed if item[0] != rarity]
+                    refused.append(rarity)
+                else:
+                    failed.append((rarity, page))
+            else:
                 if page == 1:
-                    last_page = parse_last_page(html)
+                    last_page = min(parse_last_page(html), MAX_PAGES_PER_RARITY)
+                    queue.extendleft((rarity, n) for n in range(last_page, 1, -1))
 
-                items = parse_items(html)
-                for card_num, item_rarity, price, product_name, image_url, product_url in items:
+                for card_num, item_rarity, price, product_name, image_url, product_url in parse_items(html):
                     if card_num not in target_by_num or price is None:
                         if card_num not in target_by_num and price is not None:
                             unresolved_entries.append({
@@ -239,7 +255,16 @@ def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=N
                 if progress_callback:
                     progress_callback(rarity, page, len(all_prices))
 
-                page += 1
+            if not queue and failed:
+                retry_round += 1
+                logger.info("取得できなかった%dページを取り直します (%d周目)", len(failed), retry_round)
+                queue, failed = deque(failed), []
+
+        missing = [*failed, *queue]
+        if missing or refused:
+            print(f"::warning title=駿河屋の取得漏れ::未取得 {len(missing)}ページ {missing} / 拒否されたレアリティ {refused}")
+        else:
+            logger.info("駿河屋の全ページを取得しました")
 
         # sample_count には出品件数(在庫の枚数分)を記録する。
         # 同じ実行内では同じ時刻にしないと、グラフ上で同じ日時なのに別の点として
