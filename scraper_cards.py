@@ -26,6 +26,8 @@ HEADERS = {
 }
 
 REQUEST_TIMEOUT = 15
+# 回線の一時的な途切れで全体が止まらないよう、1ページごとに待ち時間を延ばしながら再試行する
+RETRY_WAITS_SEC = (5, 15, 30, 60)
 REQUEST_DELAY_SEC = 0.5  # サーバー負荷軽減のためページ取得間隔を空ける
 
 logger = logging.getLogger(__name__)
@@ -79,9 +81,17 @@ def parse_card(raw: dict) -> dict:
 
 
 def fetch_page(page: int) -> dict:
-    resp = requests.get(API_URL, params={"page": page}, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    for attempt in range(len(RETRY_WAITS_SEC) + 1):
+        try:
+            resp = requests.get(API_URL, params={"page": page}, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            resp.raise_for_status()
+            return resp.json()
+        except requests.RequestException as exc:
+            if attempt == len(RETRY_WAITS_SEC):
+                raise
+            wait = RETRY_WAITS_SEC[attempt]
+            logger.warning("ページ %d の取得に失敗 (%d回目)。%d秒後に再試行: %s", page, attempt + 1, wait, exc)
+            time.sleep(wait)
 
 
 def sync_all_cards(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=None) -> dict:
@@ -127,5 +137,17 @@ if __name__ == "__main__":
     def _print_progress(page, last_page, total):
         logger.info("ページ %d/%d 取得完了 (累計 %d 件)", page, last_page, total)
 
-    result = sync_all_cards(progress_callback=_print_progress)
-    logger.info("完了: 新規 %d件 / 更新 %d件 / 合計 %d件", result["new"], result["updated"], result["total"])
+    try:
+        result = sync_all_cards(progress_callback=_print_progress)
+    except requests.RequestException as exc:
+        # 保存済みのカード一覧があれば、それを使って後続の価格取得へ進む
+        conn = db.get_connection()
+        try:
+            saved = conn.execute("SELECT COUNT(*) FROM cards").fetchone()[0]
+        finally:
+            conn.close()
+        if not saved:
+            raise
+        logger.warning("カード一覧を更新できませんでした。保存済みの %d件で続行します: %s", saved, exc)
+    else:
+        logger.info("完了: 新規 %d件 / 更新 %d件 / 合計 %d件", result["new"], result["updated"], result["total"])

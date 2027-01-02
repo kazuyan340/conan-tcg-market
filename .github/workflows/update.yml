@@ -77,6 +77,8 @@ jobs:
       # (web/site/data/unresolved_raw/駿河屋.json)も、DBと同じくこのジョブでしか
       # 生成されないため、同じartifactで一緒に引き継ぐ。
       - name: Hand off database to the next job
+        id: handoff
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: conan-tcg-db
@@ -84,6 +86,23 @@ jobs:
             data/conan_tcg.db
             web/site/data/unresolved_raw/駿河屋.json
           retention-days: 1
+
+      # 回線が途切れて渡せなかったときは、2分待ってもう一度だけ試す(2026-12-29に発生)。
+      - name: Wait before retrying the hand-off
+        if: steps.handoff.outcome == 'failure'
+        run: Start-Sleep -Seconds 120
+        shell: powershell
+
+      - name: Hand off database to the next job (retry)
+        if: steps.handoff.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: conan-tcg-db
+          path: |
+            data/conan_tcg.db
+            web/site/data/unresolved_raw/駿河屋.json
+          retention-days: 1
+          overwrite: true
 
   fetch_others_and_publish:
     needs: fetch_surugaya
