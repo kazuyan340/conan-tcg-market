@@ -5,7 +5,7 @@ const FAVORITES_KEY = "conanTcgFavorites";
 // trends.html/movers-up.html/movers-down.htmlで共有する、値動き系ページの
 // サイトタブ・カードグリッド描画ロジック。「全体」は各サイト最安値を単純平均した
 // 「相場」の日次推移が基準。
-const TREND_SITES = ["全体", "駿河屋", "カードラボ", "竜のしっぽ", "メルカード", "フルアヘッド", "わいTV", "まんぞく屋", "トレカバース"];
+const TREND_SITES = ["全体", "駿河屋", "カードラボ", "竜のしっぽ", "フルアヘッド", "わいTV", "まんぞく屋", "トレカバース"];
 
 function bySite(items, site) {
   return (items || []).filter((item) => item.site === site);
@@ -275,6 +275,9 @@ const SITE_COLOR_MAP = {
   "まんぞく屋": "#149c9c",
   "トレカバース": "#c0392b",
 };
+// コナンTCGの取り扱いを終えた店。過去のグラフには残すが、最新相場と価格表には出さない。
+// web/export_static.pyのCLOSED_SITESと揃えること。
+const CLOSED_SITES = new Set(["メルカード"]); // 2026-12-31で通販終了
 const FALLBACK_SITE_COLORS = ["#a83fd1", "#d4a72c", "#1d9e9e"];
 const fallbackSiteColorAssignments = {};
 
@@ -761,7 +764,9 @@ function latestPriceBySite(history) {
   }
   for (const base of Object.keys(bySite)) {
     const latestDay = siteLatestDay[base];
-    if (latestDay && bySite[base].recorded_at.slice(0, 10) !== latestDay) {
+    if (CLOSED_SITES.has(base)) {
+      delete bySite[base];
+    } else if (latestDay && bySite[base].recorded_at.slice(0, 10) !== latestDay) {
       delete bySite[base];
     }
   }
@@ -777,7 +782,7 @@ function latestPriceBySite(history) {
 // メルカリは価格の自動取得ができないため、この表には含めない(mercariButtonHtml参照)。
 function siteSummaryTableHtml(history, cardNum, cardName, cardRarity, cardBusinessId) {
   const bySite = latestPriceBySite(history);
-  const allSites = new Set([...Object.keys(SITE_COLOR_MAP), ...Object.keys(bySite)]);
+  const allSites = new Set([...Object.keys(SITE_COLOR_MAP), ...Object.keys(bySite)].filter((site) => !CLOSED_SITES.has(site)));
   const entries = [...allSites].map((site) => [site, bySite[site] || null]);
   if (entries.length === 0) return "";
 

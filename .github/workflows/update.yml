@@ -154,9 +154,6 @@ jobs:
       - name: Import cards not on the official card list (e.g. Executive Collection)
         run: python web/scraper_executive_collection.py
 
-      - name: Fetch prices from Mercard Akihabara
-        run: python web/scraper_prices_mercard.py
-
       - name: Fetch prices from Full Ahead
         run: python web/scraper_prices_fullahead.py
 

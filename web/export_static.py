@@ -26,6 +26,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db
 
+# コナンTCGの取り扱いを終えた店。過去の価格履歴(グラフ)には残すが、最新相場・
+# 値動きランキングの対象からは外す。common.jsのCLOSED_SITESと揃えること。
+CLOSED_SITES = {"メルカード"}  # 2026-12-31で通販終了
+
 TREND_LIMIT = 50
 MOVERS_LIMIT = 100
 
@@ -169,6 +173,8 @@ def _site_latest_day(conn) -> dict[str, str]:
     latest: dict[str, str] = {}
     for row in rows:
         site = row["site"]
+        if site in CLOSED_SITES:
+            continue
         day = row["recorded_at"][:10]
         if site not in latest or day > latest[site]:
             latest[site] = day
@@ -230,6 +236,8 @@ def _price_points_by_card_site(conn) -> dict[tuple[int, str], list[tuple[str, in
     # rowsはrecorded_at昇順なので、同じ日は後から出てくるものが最新値として上書きされる。
     latest_by_day: dict[tuple[int, str], dict[str, tuple[str, int]]] = defaultdict(dict)
     for row in rows:
+        if row["site"] in CLOSED_SITES:
+            continue
         key = (row["card_id"], row["site"])
         day = row["recorded_at"][:10]
         latest_by_day[key][day] = (row["recorded_at"], row["price"])
@@ -407,6 +415,19 @@ def compute_movers(by_card_site: dict[tuple[int, str], list[tuple[str, int]]]) -
     }
 
 
+def warn_stale_sites(site_latest_day: dict[str, str]) -> None:
+    """最新の価格が2日以上前で止まっている店を、GitHub Actionsの警告として出す。
+
+    サイトのデザイン変更などで1件も読めなくなっても各スクレイパーは正常終了するため、
+    気付けるようにする(まんぞく屋が2026-11-13から1か月以上0件のままだった)。
+    """
+    today = datetime.now(timezone.utc).date()
+    for site, day in sorted(site_latest_day.items()):
+        age = (today - datetime.strptime(day, "%Y-%m-%d").date()).days
+        if age >= 2:
+            print(f"::warning title=価格が更新されていない店::{site}の価格が{day}から更新されていません({age}日前)")
+
+
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     conn = db.get_connection()
@@ -459,6 +480,7 @@ def main():
     print(f"goods.json: {len(goods)}件")
     print(f"unofficial-cards.json: {len(unofficial_cards)}件")
     print(f"meta.json: generated_at={meta['generated_at']}")
+    warn_stale_sites(meta["site_latest_day"])
 
     conn.close()
 

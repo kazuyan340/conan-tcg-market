@@ -12,6 +12,10 @@ DBの`card_num`と完全一致するカード番号が含まれている(例外�
 まとめているため、これを丸ごとページングして取得すれば全商品を網羅できる
 (2026年8月時点で132件・1ページ100件・2ページ)。
 
+2026年11月中旬にサイトのデザインが変わり、カード番号は専用の要素(.mzk-m)に、
+総件数は.rd-countに入り、価格欄(.price02-default)には在庫表示も同居するように
+なった。そのため価格は「￥」の直後の数字だけを読む。
+
 まんぞく屋のrobots.txtは`/*.csv$`のみDisallowで一般クローラーへの制限が無いが、
 他サイトと同様に安全側でリクエスト間隔30秒を採用する。
 """
@@ -52,7 +56,8 @@ MAX_PAGES = 20
 # "PR251"のような3桁のプロモ番号が連結される形式。
 CARD_NUM_PATTERN = re.compile(r"(?:PR\d{3}|[A-Z]{1,2}\d{5}(?:P\d?|Sec\d)?)")
 
-TOTAL_COUNT_PATTERN = re.compile(r"(\d+)件")
+TOTAL_COUNT_PATTERN = re.compile(r"([\d,]+)\s*件")
+PRICE_PATTERN = re.compile(r"[￥¥]\s*([\d,]+)")
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +90,8 @@ def parse_items(html: str) -> list[tuple[str, int, str | None, str | None, str |
                 continue
 
         product_name = name_el.get_text(strip=True)
-        m = CARD_NUM_PATTERN.search(product_name)
+        num_el = name_el.select_one(".mzk-m")
+        m = CARD_NUM_PATTERN.search(num_el.get_text(strip=True) if num_el else product_name)
         if not m:
             continue
         card_num = m.group(0)
@@ -98,12 +104,10 @@ def parse_items(html: str) -> list[tuple[str, int, str | None, str | None, str |
         price_el = li.select_one(".price02-default")
         if not price_el:
             continue
-        price_text = price_el.get_text().replace("￥", "").replace(",", "")
-        price_text = re.sub(r"\(税込\)", "", price_text).strip()
-        try:
-            price = int(price_text)
-        except ValueError:
+        price_match = PRICE_PATTERN.search(price_el.get_text())
+        if not price_match:
             continue
+        price = int(price_match.group(1).replace(",", ""))
 
         results.append((card_num, price, product_name, image_url, product_url))
     return results
@@ -111,11 +115,11 @@ def parse_items(html: str) -> list[tuple[str, int, str | None, str | None, str |
 
 def parse_total_count(html: str) -> int:
     soup = BeautifulSoup(html, "html.parser")
-    el = soup.select_one(".ec-searchnavRole__counter .ec-font-bold")
+    el = soup.select_one(".rd-count")
     if not el:
         return 0
     m = TOTAL_COUNT_PATTERN.search(el.get_text())
-    return int(m.group(1)) if m else 0
+    return int(m.group(1).replace(",", "")) if m else 0
 
 
 def sync_prices(conn=None, delay: float = REQUEST_DELAY_SEC, progress_callback=None) -> dict:
